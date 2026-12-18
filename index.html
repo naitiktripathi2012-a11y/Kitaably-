@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitaably</title>
+<meta name="claude:search" content="Kitaably is an online storefront for digital products: ebooks, templates, planners, AI prompt packs and short courses. Visitors browse a product shelf, filter by category, search, open a product for details and pay with a UPI QR code. A reading list of 100 famous books links to official stores. Bold blue, ink and marigold design with generated book covers. Similar to a Gumroad or Payhip store.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Hanken+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: left-aligned catalogue store. Book covers are generated, every product has a catalogue number. The boldness lives in the headline type and one marigold highlight. */
+:root{--paper:#F2F4F1;--card:#FFFFFF;--ink:#0E1A2B;--muted:#556176;--line:#D3D9D2;--accent:#2340D8;--on-accent:#FFFFFF;--mark:#FFC53D;--mark-ink:#0E1A2B;--display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;--body:"Hanken Grotesk",ui-sans-serif,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0B1220;--card:#141D2E;--ink:#EEF1F6;--muted:#9AA6BA;--line:#26324A;--accent:#8BA0FF;--on-accent:#0B1220;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0B1220;--card:#141D2E;--ink:#EEF1F6;--muted:#9AA6BA;--line:#26324A;--accent:#8BA0FF;--on-accent:#0B1220;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.55 var(--body);-webkit-text-size-adjust:100%}
+h1,h2,h3{text-wrap:balance;margin:0}
+[hidden]{display:none!important}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:8px;font:800 1.4rem/1 var(--display);letter-spacing:-.03em;color:var(--ink);text-decoration:none}
+.brand i{width:12px;height:12px;border-radius:2px;background:var(--mark);transform:rotate(14deg)}
+.top nav{display:flex;gap:18px;font-weight:500;font-size:.95rem}
+.top nav a{color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.top nav a:hover{border-color:var(--accent)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Kitaably home"><i aria-hidden="true"></i>Kitaably</a>
+    <nav aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#reading">Reading list</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.cover{position:relative;display:block;aspect-ratio:3/4;border-radius:3px 10px 10px 3px;overflow:hidden;container-type:inline-size;background:var(--cv-bg);color:var(--cv-fg);box-shadow:0 14px 26px -14px rgba(8,14,26,.6),0 2px 4px rgba(8,14,26,.18);transition:transform .22s ease}
+.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:5cqw;z-index:2;background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(0,0,0,0))}
+.cover svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-txt{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:space-between;padding:9cqw 8cqw 8cqw 12cqw;text-align:left}
+.cv-cat{font:500 5.4cqw/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.cv-title{font:800 10.5cqw/1.03 var(--display);letter-spacing:-.02em;text-wrap:balance}
+.cv-brand{display:flex;justify-content:space-between;gap:8px;font:500 5cqw/1 var(--mono)}
+</style>
+<style>
+.hero{padding:36px 0 28px}
+.hero-grid{display:grid;gap:32px;align-items:center}
+@media (min-width:860px){.hero-grid{grid-template-columns:1.1fr .9fr;gap:48px;padding:12px 0}}
+h1{font:800 clamp(2.4rem,9vw,4.5rem)/.98 var(--display);letter-spacing:-.035em}
+h1 mark{background:linear-gradient(transparent 58%,var(--mark) 58% 92%,transparent 92%);color:inherit;padding:0 .06em}
+.lead{max-width:34rem;margin:18px 0 0;font-size:1.12rem;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:10px;border:2px solid transparent;font:700 1rem/1 var(--body);text-decoration:none;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:28px 0 0;padding:0;list-style:none;font:500 .82rem/1.2 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.facts li::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--mark);border-radius:2px}
+.stack{position:relative;width:min(100%,440px);height:clamp(300px,76vw,400px);justify-self:center}
+@media (min-width:860px){.stack{justify-self:end}}
+.stack .cover{position:absolute;width:41%;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.stack .s1{left:0;top:14%;transform:rotate(-7deg)}
+.stack .s2{left:29.5%;top:0;transform:rotate(2deg);z-index:2;animation-delay:.12s}
+.stack .s3{right:0;top:20%;transform:rotate(8deg);animation-delay:.24s}
+@keyframes rise{from{translate:0 28px}to{translate:0 0}}
+</style>
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Ebooks and digital tools you can start using <mark>today</mark>.</h1>
+      <p class="lead">Guides, templates, planners and prompt packs. Pay with any UPI app and get your files by email. Open them on any device.</p>
+      <div class="cta">
+        <a class="btn primary" href="#shop">Browse the shelf</a>
+        <a class="btn ghost" href="#how">How it works</a>
+      </div>
+      <ul class="facts">
+        <li>Pay with any UPI app</li>
+        <li>PDF, Excel, Word, Notion</li>
+        <li>Files sent by email</li>
+      </ul>
+    </div>
+    <div class="stack" id="stack" aria-hidden="true"></div>
+  </div>
+</section>
+
+<style>
+.shop{padding:40px 0 24px;scroll-margin-top:12px}
+.shop h2,.how h2,.faq h2,.contact h2,.read h2{font:800 clamp(1.8rem,6vw,2.6rem)/1.05 var(--display);letter-spacing:-.03em}
+.owner{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 0;padding:10px 14px;border:1px dashed var(--line);border-radius:10px;font-size:.88rem;color:var(--muted)}
+.owner button{flex:none;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 .85rem var(--body);cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.bar input[type=search],.bar select{min-height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:400 1rem var(--body)}
+.bar input[type=search]{flex:1 1 220px;min-width:0}
+.bar select{flex:0 1 190px}
+.chips{position:relative;display:flex;gap:8px;margin-top:14px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.chip-in{position:absolute;opacity:0;pointer-events:none}
+.chip{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 .92rem var(--body);cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--ink)}
+.chip-in:checked+.chip{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip-in:focus-visible+.chip{outline:3px solid var(--accent);outline-offset:2px}
+.count{margin:14px 0 0;font:500 .82rem/1 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px;margin-top:20px}
+@media (min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px}}
+@media (min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{display:flex;flex-direction:column;gap:10px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.card:hover .cover,.card:focus-visible .cover{transform:translateY(-5px) rotate(-1.2deg)}
+.card .no{font:500 .72rem/1 var(--mono);color:var(--muted);letter-spacing:.06em}
+.card .name{font:700 1.02rem/1.2 var(--display);letter-spacing:-.01em}
+.card .tag{font-size:.88rem;line-height:1.4;color:var(--muted)}
+.card .foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:auto;padding-top:4px}
+.card .p{font:800 1.15rem/1 var(--display)}
+.card .s{font:500 .72rem/1 var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.empty{margin:28px 0;padding:28px;border:1px dashed var(--line);border-radius:12px;text-align:left;color:var(--muted)}
+.empty button{margin-top:12px}
+</style>
+<section class="shop" id="shop">
+  <div class="wrap">
+    <h2>The shelf</h2>
+    <p class="owner" id="ownerNote"><span>Sample products are shown. Replace them with your own in the PRODUCTS list in the page source.</span><button type="button" id="hideNote">Hide</button></p>
+    <div class="bar">
+      <label class="sr" for="q">Search products</label>
+      <input type="search" id="q" placeholder="Search ebooks, templates, planners" autocomplete="off">
+      <label class="sr" for="sort">Sort products</label>
+      <select id="sort">
+        <option value="featured">Featured</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+      </select>
+    </div>
+    <div class="chips" id="chips" role="radiogroup" aria-label="Category"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.read{padding:48px 0 24px;scroll-margin-top:12px}
+.read .lead2{max-width:40rem;margin:12px 0 0;color:var(--muted)}
+.read .aff{max-width:40rem;margin:8px 0 0;font-size:.85rem;color:var(--muted)}
+.bk-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
+@media (min-width:760px){.bk-grid{grid-template-columns:1fr 1fr}}
+.bk{display:grid;grid-template-columns:auto 1fr;align-content:start;gap:4px 14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.bk .n{grid-row:1 / span 4;font:500 .78rem/1.7 var(--mono);color:var(--muted)}
+.bk h3{margin:0;font:700 1.02rem/1.25 var(--display);letter-spacing:-.01em}
+.bk .au{font-size:.9rem;color:var(--muted)}
+.bk .nt{font-size:.92rem}
+.bk a{grid-column:2;justify-self:start;margin-top:6px;padding-bottom:1px;border-bottom:2px solid var(--mark);color:var(--accent);font-weight:700;text-decoration:none}
+.bk a:hover{border-color:var(--accent)}
+.more{margin-top:22px}
+</style>
+<section class="read" id="reading">
+  <div class="wrap">
+    <h2>Recommended reading</h2>
+    <p class="lead2">100 famous books worth your time. We do not sell these books. Each link opens a search on Amazon.in, where you can buy the book from the official seller.</p>
+    <p class="aff" id="affNote" hidden>As an Amazon Associate we earn from qualifying purchases. This does not change your price.</p>
+    <div class="bar">
+      <label class="sr" for="rq">Search books</label>
+      <input type="search" id="rq" placeholder="Search by title, author or topic" autocomplete="off">
+    </div>
+    <div class="chips" id="rchips" role="radiogroup" aria-label="Book category"></div>
+    <p class="count" id="rcount" aria-live="polite"></p>
+    <div class="bk-grid" id="bkGrid"></div>
+    <button type="button" class="btn ghost more" id="bkMore" hidden>Show more books</button>
+  </div>
+</section>
+
+<style>
+.how{padding:48px 0 24px;scroll-margin-top:12px}
+.steps{display:grid;gap:28px;margin:28px 0 0;padding:0;list-style:none}
+@media (min-width:760px){.steps{grid-template-columns:repeat(3,1fr);gap:32px}}
+.steps li{padding-top:14px;border-top:3px solid var(--ink)}
+.steps .n{display:block;font:500 .85rem/1 var(--mono);color:var(--accent);letter-spacing:.08em}
+.steps h3{margin-top:12px;font:800 1.35rem/1.1 var(--display);letter-spacing:-.02em}
+.steps p{margin:8px 0 0;color:var(--muted);max-width:26rem}
+</style>
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>From shelf to your screen in three steps</h2>
+    <ol class="steps">
+      <li><span class="n">01</span><h3>Choose</h3><p>Open any product to see what is inside: format, length and file size.</p></li>
+      <li><span class="n">02</span><h3>Pay</h3><p>Scan the UPI QR with any app. The amount is filled in for you. One payment, no subscription.</p></li>
+      <li><span class="n">03</span><h3>Get your files</h3><p>Email your payment screenshot. Your files arrive by email once the payment is confirmed.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.faq{padding:48px 0 56px;scroll-margin-top:12px}
+.faq-list{max-width:760px;margin-top:24px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:12px 0;font:700 1.05rem/1.3 var(--display);cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font:500 1.4rem/1 var(--mono);color:var(--accent)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0 0 16px;max-width:38rem;color:var(--muted)}
+</style>
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="faq-list">
+      <details><summary>How do I get my files?</summary><p>Pay by UPI, then email the payment screenshot and the product ID to the address on this page. We send the files to that email once the payment is confirmed.</p></details>
+      <details><summary>Which devices can I use?</summary><p>PDF files open on phones, tablets, laptops and e-readers. Some products come as Excel, Word or Notion files. Each product page lists the exact format.</p></details>
+      <details><summary>Can I get a refund?</summary><p>Digital files cannot be returned, so please read what is inside before you buy. If a file is damaged or will not open, contact support and we will fix it.</p></details>
+      <details><summary>Do you sell the books on the reading list?</summary><p>No. The reading list is our recommendation. Each link opens a search on Amazon.in, where you can buy the book from the official seller.</p></details>
+      <details><summary>Can I share my copy?</summary><p>Each purchase is for your own use. Please do not share or resell the files.</p></details>
+    </div>
+  </div>
+</section>
+<style>
+.contact{padding:8px 0 56px;scroll-margin-top:12px}
+.contact p{max-width:36rem;margin:12px 0 0;color:var(--muted)}
+.contact-card{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;max-width:760px;margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.contact-card .lbl{display:block;margin-bottom:6px;font:500 .72rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.contact-card strong,.contact-card a{font:700 1.08rem/1.3 var(--display);overflow-wrap:anywhere}
+.contact-card a{color:var(--accent)}
+.contact-card .btn{min-height:44px}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Questions about a product, or already paid? Write to Naitik. Add your payment screenshot and the product ID.</p>
+    <div class="contact-card">
+      <div><span class="lbl">Name</span><strong>Naitik</strong></div>
+      <div><span class="lbl">Email</span><a href="mailto:naitiktripathi2012@gmail.com">naitiktripathi2012@gmail.com</a></div>
+      <button type="button" class="btn ghost" data-copy="naitiktripathi2012@gmail.com">Copy email</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.foot-bar{border-top:1px solid var(--line);padding:28px 0 36px;font-size:.9rem;color:var(--muted)}
+.foot-bar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:center}
+.foot-bar .brand{font-size:1.15rem}
+.foot-bar p{margin:0}
+</style>
+<footer class="foot-bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><i aria-hidden="true"></i>Kitaably</a>
+    <p id="footTxt"></p>
+  </div>
+</footer>
+
+<style>
+dialog{width:min(880px,100% - 24px);max-height:calc(100% - 24px);padding:0;border:0;border-radius:16px;background:var(--paper);color:var(--ink);overflow:auto;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(8,14,26,.62)}
+.pd-x{position:absolute;top:10px;right:10px;z-index:5;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 1.3rem/1 var(--mono);cursor:pointer}
+.pd{display:grid;gap:22px;padding:22px 18px 24px}
+@media (min-width:720px){.pd{grid-template-columns:270px 1fr;gap:34px;padding:34px}}
+.pd-cover{width:min(100%,260px);justify-self:center}
+@media (min-width:720px){.pd-cover{position:sticky;top:0;align-self:start}}
+.pd-no{margin:0 0 8px;font:500 .78rem/1 var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.pd h2{font:800 clamp(1.6rem,5vw,2.2rem)/1.05 var(--display);letter-spacing:-.03em;padding-right:44px}
+.pd-tag{margin:8px 0 0;font-weight:700;color:var(--accent)}
+.pd p.desc{margin:12px 0 0;max-width:34rem}
+.pd h3{margin:22px 0 8px;font:700 .8rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.inside{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.inside li{position:relative;padding-left:22px}
+.inside li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:2px;background:var(--mark)}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0;margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.specs div{padding:10px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:-1px -1px 0 0}
+.specs dt{font:500 .7rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.specs dd{margin:6px 0 0;font-weight:700}
+.buyrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.price strong{font:800 2rem/1 var(--display);letter-spacing:-.03em}
+.price .was{color:var(--muted);text-decoration:line-through}
+.price .save{padding:3px 8px;border-radius:6px;background:var(--mark);color:var(--mark-ink);font:700 .78rem/1.2 var(--mono);text-transform:uppercase}
+.buy{flex:1 1 200px}
+.note{margin:12px 0 0;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:.92rem}
+.pay{margin-top:20px;padding:18px;border:2px solid var(--ink);border-radius:14px;background:var(--card)}
+.pay h3{margin:0 0 14px;color:var(--ink);font:800 1.2rem/1.1 var(--display);letter-spacing:-.02em;text-transform:none}
+.pay-grid{display:grid;gap:18px;justify-items:center}
+@media (min-width:600px){.pay-grid{grid-template-columns:220px 1fr;justify-items:stretch;align-items:start}}
+.qr{width:min(100%,220px);border-radius:8px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.qr svg{display:block;width:100%;height:auto}
+.pay-steps{margin:0;padding-left:20px;display:grid;gap:8px;width:100%}
+.pay-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.pay-actions .btn{flex:1 1 150px;min-height:46px}
+.pay .specs{margin-top:16px}
+.pay .specs dd{overflow-wrap:anywhere}
+</style>
+<dialog id="pd" aria-labelledby="pdTitle">
+  <button type="button" class="pd-x" id="pdX" aria-label="Close">&times;</button>
+  <div class="pd" id="pdBody"></div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+/* ---------- Store settings. Edit these. ---------- */
+const STORE = { name: "Kitaably", locale: "en-IN", currency: "INR", payee: "Naitik", upiId: "8115796569@fam", email: "naitiktripathi2012@gmail.com", amazonTag: "" };
+/* amazonTag: paste your Amazon Associates tag here if you join the programme. Leave empty for plain links. */
+
+/* Cover colours and patterns */
+const COVERS = [
+  { bg: "#2340D8", fg: "#FFFFFF", hi: "#FFC53D" },
+  { bg: "#0E1A2B", fg: "#F2F4F1", hi: "#6EE7C8" },
+  { bg: "#FFC53D", fg: "#0E1A2B", hi: "#2340D8" },
+  { bg: "#E4572E", fg: "#FFFFFF", hi: "#0E1A2B" },
+  { bg: "#13795B", fg: "#F2F4F1", hi: "#FFC53D" },
+  { bg: "#CFE0FF", fg: "#0E1A2B", hi: "#2340D8" }
+];
+
+/* ---------- Products. Replace with your own. ----------
+   buyUrl: paste a payment link (Razorpay, Gumroad, Payhip, Stripe...) for each product.
+   cv: cover colour 0-5. pat: circles | stripes | dots | blocks | sun */
+const PRODUCTS = [
+  { id: "EB-001", cat: "E-books", title: "The Freelancer's First 90 Days", tag: "Land your first three clients without a portfolio.",
+    desc: "A week-by-week plan for new freelancers: choose a service, set your prices, find clients and send proposals that get replies.",
+    inside: ["Week-by-week 90-day plan", "Pricing worksheet", "Proposal and invoice templates", "Cold message scripts"],
+    format: "PDF", length: "23 pages", size: "0.2 MB", price: 499, buyUrl: "", cv: 0, pat: "circles" },
+  { id: "EB-002", cat: "E-books", title: "Your First Salary", tag: "Budget, save and invest your first paycheque.",
+    desc: "Plain-language money basics for people starting their first job: budgeting, emergency funds, tax basics and first investments.",
+    inside: ["The budget method in 3 steps", "Emergency fund worksheet", "Glossary of money terms", "Checklist for your first month"],
+    format: "PDF", length: "22 pages", size: "0.2 MB", price: 349, buyUrl: "", cv: 4, pat: "sun" },
+  { id: "EB-003", cat: "E-books", title: "Write Clearly", tag: "Shorter emails, sharper ideas, fewer rewrites.",
+    desc: "A short guide to clear writing at work: structure, editing passes and templates for emails, reports and messages.",
+    inside: ["The 5-minute edit method", "Before and after examples", "Email templates and a report outline"],
+    format: "PDF", length: "20 pages", size: "0.1 MB", price: 299, buyUrl: "", cv: 2, pat: "stripes" },
+  { id: "TP-001", cat: "Templates", title: "Life and Work Planner", tag: "One Notion workspace for goals, tasks and notes.",
+    desc: "A ready-to-duplicate Notion workspace with a weekly planner, goal tracker, reading list and notes database.",
+    inside: ["Weekly and monthly planner", "Goal tracker", "Reading list and notes database", "PDF setup guide"],
+    format: "Notion + PDF", length: "6-page guide", size: "2 MB", price: 599, buyUrl: "", cv: 1, pat: "dots" },
+  { id: "TP-002", cat: "Templates", title: "Resume Pack", tag: "12 clean layouts you can edit in minutes.",
+    desc: "Twelve clean resume layouts in Word and Google Docs, with example wording for fresher and experienced roles.",
+    inside: ["12 layouts", "Word and Google Docs files", "Example wording for common roles", "Cover letter template"],
+    format: "DOCX + Google Docs", length: "12 layouts", size: "5 MB", price: 249, buyUrl: "", cv: 5, pat: "blocks" },
+  { id: "TP-003", cat: "Templates", title: "Monthly Budget Sheet", tag: "Track income, spending and savings in one tab.",
+    desc: "A spreadsheet with automatic totals, category charts and a yearly summary. Works in Excel and Google Sheets.",
+    inside: ["Monthly tracker tab", "Yearly summary with charts", "Category list you can edit"],
+    format: "XLSX + Google Sheets", length: "1 workbook", size: "1 MB", price: 199, buyUrl: "", cv: 4, pat: "blocks" },
+  { id: "PL-001", cat: "Planners", title: "Study Planner", tag: "Print it, fill it, finish the syllabus.",
+    desc: "A printable A4 planner with a timetable, subject trackers, an exam countdown and revision logs.",
+    inside: ["Weekly timetable", "Subject progress trackers", "Exam countdown page", "Revision log"],
+    format: "PDF (A4)", length: "10 pages", size: "0.1 MB", price: 149, buyUrl: "", cv: 3, pat: "stripes" },
+  { id: "PL-002", cat: "Planners", title: "52-Week Habit Tracker", tag: "A year of habits on a few printable pages.",
+    desc: "Track up to 10 habits across 52 weeks, with a review page at the end of every month.",
+    inside: ["52-week tracking grid", "Monthly review pages", "Habit starter list"],
+    format: "PDF (A4)", length: "17 pages", size: "0.4 MB", price: 129, buyUrl: "", cv: 2, pat: "dots" },
+  { id: "AI-001", cat: "AI prompts", title: "100 Prompts for Everyday Work", tag: "Copy, paste and get useful first drafts.",
+    desc: "A searchable library of prompts for writing, planning, research, spreadsheets and email, grouped by task.",
+    inside: ["100 ready prompts in 10 groups", "Tips for getting better answers", "Blank prompt formula and log"],
+    format: "PDF", length: "18 pages", size: "0.2 MB", price: 399, buyUrl: "", cv: 1, pat: "circles" },
+  { id: "AI-002", cat: "AI prompts", title: "Prompt Kit for Students", tag: "Study, summarise and revise with AI.",
+    desc: "Prompts and routines for note-taking, exam revision and project work, with advice on using AI honestly and checking its answers.",
+    inside: ["40 study prompts", "Three revision routines", "How to check AI answers"],
+    format: "PDF", length: "13 pages", size: "0.1 MB", price: 249, buyUrl: "", cv: 5, pat: "sun" },
+  { id: "CR-001", cat: "Courses", title: "Excel in 7 Days", tag: "From first formula to a working dashboard.",
+    desc: "Seven short video lessons with practice files. Learn formulas, lookups, pivot tables and a simple dashboard.",
+    inside: ["7 video lessons", "Practice workbooks", "Cheat sheet PDF"],
+    format: "Video + XLSX", length: "7 lessons", size: "Streaming + 40 MB", price: 899, buyUrl: "", cv: 0, pat: "stripes" },
+  { id: "TR-001", cat: "Trading", title: "Trading Journal Sheet", tag: "Log every trade and see what actually works.",
+    desc: "A spreadsheet to record each trade, with win rate, average gain and loss, and a monthly summary.",
+    inside: ["Trade log with automatic totals", "Win rate and risk-reward stats", "Monthly summary chart"],
+    format: "XLSX + Google Sheets", length: "1 workbook", size: "1 MB", price: 200, buyUrl: "", cv: 1, pat: "stripes" },
+  { id: "TR-002", cat: "Trading", title: "Position Size Calculator", tag: "Know how many shares to buy before you enter.",
+    desc: "Enter your capital, the risk you accept per trade and your stop-loss. The sheet shows the position size and the risk in rupees.",
+    inside: ["Position size calculator", "Risk-reward calculator", "Worked examples"],
+    format: "XLSX + Google Sheets", length: "1 workbook", size: "1 MB", price: 200, buyUrl: "", cv: 0, pat: "dots" },
+  { id: "TR-003", cat: "Trading", title: "Pre-Trade Checklist", tag: "Ten questions to ask before every trade.",
+    desc: "A printable checklist and a short guide to writing your own trading rules, with a page to review each week.",
+    inside: ["Printable pre-trade checklist", "Rules worksheet", "Weekly review page"],
+    format: "PDF (A4)", length: "7 pages", size: "0.1 MB", price: 200, buyUrl: "", cv: 4, pat: "circles" },
+  { id: "BD-001", cat: "Bundles", title: "The Everything Bundle", tag: "Every product on this shelf, one price.",
+    desc: "All ebooks, templates, planners, prompt packs, trading tools and the course together, for less than buying them one by one.",
+    inside: ["All 3 ebooks", "All 3 templates", "Both planners", "Both prompt packs", "All 3 trading tools", "Excel in 7 Days course"],
+    format: "Mixed formats", length: "14 products", size: "Download links", price: 1999, bundle: true, buyUrl: "", cv: 2, pat: "circles" }
+];
+
+/* ---------- Recommended reading: not sold here ---------- */
+/* title, author, category, short note */
+const BOOKS = [
+  /* Money and investing */
+  ["The Psychology of Money", "Morgan Housel", "Money and investing", "Short stories on how behaviour shapes your financial results."],
+  ["The Intelligent Investor", "Benjamin Graham", "Money and investing", "The classic case for patient, value-focused investing."],
+  ["Rich Dad Poor Dad", "Robert T. Kiyosaki", "Money and investing", "A popular, simple take on assets, income and money mindset."],
+  ["Reminiscences of a Stock Operator", "Edwin Lefèvre", "Money and investing", "A fictionalised life of a speculator in early 1900s markets."],
+  ["Trading in the Zone", "Mark Douglas", "Money and investing", "How emotions and beliefs decide a trader's results."],
+  ["Market Wizards", "Jack D. Schwager", "Money and investing", "Interviews with top traders on how they think and manage risk."],
+  ["A Random Walk Down Wall Street", "Burton G. Malkiel", "Money and investing", "A readable case for index funds and diversification."],
+  ["The Little Book of Common Sense Investing", "John C. Bogle", "Money and investing", "Why low-cost index funds suit most long-term investors."],
+  ["One Up on Wall Street", "Peter Lynch", "Money and investing", "How ordinary investors can spot good companies early."],
+  ["Common Stocks and Uncommon Profits", "Philip A. Fisher", "Money and investing", "A classic on judging the quality of a business."],
+  ["The Richest Man in Babylon", "George S. Clason", "Money and investing", "Short parables about saving, investing and building wealth."],
+  ["Think and Grow Rich", "Napoleon Hill", "Money and investing", "A classic of goal-setting and success mindset."],
+  ["The Millionaire Next Door", "Thomas J. Stanley and William D. Danko", "Money and investing", "A study of how many wealthy people really live."],
+  ["I Will Teach You to Be Rich", "Ramit Sethi", "Money and investing", "A practical plan for banking, saving and investing basics."],
+  ["Your Money or Your Life", "Vicki Robin and Joe Dominguez", "Money and investing", "A different way to think about money and time."],
+  ["The Black Swan", "Nassim Nicholas Taleb", "Money and investing", "On rare, high-impact events and why we underestimate them."],
+  ["Trading for a Living", "Alexander Elder", "Money and investing", "Psychology, tactics and money management for traders."],
+  ["Technical Analysis of the Financial Markets", "John J. Murphy", "Money and investing", "A wide reference on chart reading and indicators."],
+  ["Japanese Candlestick Charting Techniques", "Steve Nison", "Money and investing", "The standard introduction to candlestick patterns."],
+  ["The Little Book That Beats the Market", "Joel Greenblatt", "Money and investing", "A simple, rules-based approach to picking stocks."],
+  ["Principles", "Ray Dalio", "Money and investing", "Life and work principles from a hedge fund founder."],
+  ["The Warren Buffett Way", "Robert G. Hagstrom", "Money and investing", "Investing ideas drawn from Warren Buffett's approach."],
+  /* Money in India */
+  ["Let's Talk Money", "Monika Halan", "Money in India", "Plain advice on saving, insurance and investing for Indians."],
+  ["Stocks to Riches", "Parag Parikh", "Money in India", "Investor behaviour and lessons from Indian markets."],
+  ["The Only Financial Planning Book That You Will Ever Need", "Amar Pandit", "Money in India", "A step-by-step guide to personal finance in India."],
+  ["Coffee Can Investing", "Saurabh Mukherjea, Pranab Uniyal and Rakshit Ranjan", "Money in India", "A long-term approach to picking Indian stocks."],
+  ["The Joys of Compounding", "Gautam Baid", "Money in India", "Lessons on patient investing and lifelong learning."],
+  /* Habits and growth */
+  ["Atomic Habits", "James Clear", "Habits and growth", "Small habits that add up to big change."],
+  ["The 7 Habits of Highly Effective People", "Stephen R. Covey", "Habits and growth", "Seven principles for personal and professional effectiveness."],
+  ["Deep Work", "Cal Newport", "Habits and growth", "How to focus without distraction on hard tasks."],
+  ["Mindset", "Carol S. Dweck", "Habits and growth", "How believing you can grow changes what you achieve."],
+  ["Grit", "Angela Duckworth", "Habits and growth", "Why passion and persistence matter as much as talent."],
+  ["The Power of Habit", "Charles Duhigg", "Habits and growth", "The science of how habits form and change."],
+  ["How to Win Friends and Influence People", "Dale Carnegie", "Habits and growth", "Timeless advice on dealing with people."],
+  ["The Subtle Art of Not Giving a F*ck", "Mark Manson", "Habits and growth", "A blunt guide to choosing what matters."],
+  ["Ikigai", "Héctor García and Francesc Miralles", "Habits and growth", "Japanese ideas on finding purpose and a long life."],
+  ["Can't Hurt Me", "David Goggins", "Habits and growth", "A memoir about mental toughness and discipline."],
+  ["The 5 AM Club", "Robin Sharma", "Habits and growth", "A story about early mornings and productivity."],
+  ["The Monk Who Sold His Ferrari", "Robin Sharma", "Habits and growth", "A fable about balance, purpose and living well."],
+  ["The Power of Now", "Eckhart Tolle", "Habits and growth", "A guide to living in the present moment."],
+  ["Man's Search for Meaning", "Viktor E. Frankl", "Habits and growth", "A psychiatrist's reflections on finding meaning in suffering."],
+  ["You Can Win", "Shiv Khera", "Habits and growth", "A motivational guide on attitude and success."],
+  ["Essentialism", "Greg McKeown", "Habits and growth", "Doing fewer things, but doing them better."],
+  /* Mind and behaviour */
+  ["Thinking, Fast and Slow", "Daniel Kahneman", "Mind and behaviour", "How two systems of thought shape our decisions."],
+  ["Influence", "Robert B. Cialdini", "Mind and behaviour", "The psychology of why people say yes."],
+  ["Predictably Irrational", "Dan Ariely", "Mind and behaviour", "How we make predictable mistakes in decisions."],
+  ["The 48 Laws of Power", "Robert Greene", "Mind and behaviour", "A study of power, drawn from history."],
+  ["The Laws of Human Nature", "Robert Greene", "Mind and behaviour", "An exploration of why people act as they do."],
+  ["Mastery", "Robert Greene", "Mind and behaviour", "How masters develop skill, with historical examples."],
+  ["Drive", "Daniel H. Pink", "Mind and behaviour", "What really motivates people at work and in life."],
+  ["Emotional Intelligence", "Daniel Goleman", "Mind and behaviour", "Why self-awareness and empathy matter."],
+  ["Nudge", "Richard H. Thaler and Cass R. Sunstein", "Mind and behaviour", "How small design choices steer decisions."],
+  ["Outliers", "Malcolm Gladwell", "Mind and behaviour", "The hidden factors behind exceptional success."],
+  /* Business */
+  ["Zero to One", "Peter Thiel with Blake Masters", "Business", "Notes on building companies that create something new."],
+  ["The Lean Startup", "Eric Ries", "Business", "Testing ideas quickly before spending big."],
+  ["Good to Great", "Jim Collins", "Business", "What separates lasting great companies from good ones."],
+  ["The Hard Thing About Hard Things", "Ben Horowitz", "Business", "Frank advice on running a company in tough times."],
+  ["Start with Why", "Simon Sinek", "Business", "How purpose inspires teams and customers."],
+  ["Shoe Dog", "Phil Knight", "Business", "The founder's memoir of building Nike."],
+  ["The Almanack of Naval Ravikant", "Eric Jorgenson", "Business", "A collection of ideas on wealth and happiness."],
+  ["Built to Last", "Jim Collins and Jerry I. Porras", "Business", "Habits of companies that endure."],
+  ["Crossing the Chasm", "Geoffrey A. Moore", "Business", "How tech products reach mainstream customers."],
+  ["Blue Ocean Strategy", "W. Chan Kim and Renée Mauborgne", "Business", "Creating new markets instead of fighting over old ones."],
+  ["The E-Myth Revisited", "Michael E. Gerber", "Business", "Why many small businesses struggle and how to fix it."],
+  ["The 4-Hour Workweek", "Timothy Ferriss", "Business", "Ideas on lifestyle design and working smarter."],
+  ["Corporate Chanakya", "Radhakrishnan Pillai", "Business", "Business lessons drawn from ancient Indian thought."],
+  ["Purple Cow", "Seth Godin", "Business", "Why remarkable products stand out."],
+  /* Biography and history */
+  ["Steve Jobs", "Walter Isaacson", "Biography and history", "A biography of Apple's co-founder."],
+  ["Elon Musk", "Walter Isaacson", "Biography and history", "A biography of the entrepreneur behind Tesla and SpaceX."],
+  ["Wings of Fire", "A. P. J. Abdul Kalam with Arun Tiwari", "Biography and history", "The autobiography of India's missile scientist and president."],
+  ["The Story of My Experiments with Truth", "M. K. Gandhi", "Biography and history", "Gandhi's autobiography."],
+  ["Sapiens", "Yuval Noah Harari", "Biography and history", "A sweeping history of humankind."],
+  ["Guns, Germs, and Steel", "Jared Diamond", "Biography and history", "Why some societies became more powerful than others."],
+  ["India After Gandhi", "Ramachandra Guha", "Biography and history", "A history of independent India."],
+  ["The Discovery of India", "Jawaharlal Nehru", "Biography and history", "Nehru's reflections on India's history and culture."],
+  ["Long Walk to Freedom", "Nelson Mandela", "Biography and history", "Mandela's autobiography."],
+  ["I Am Malala", "Malala Yousafzai with Christina Lamb", "Biography and history", "A young girl's story of standing up for education."],
+  /* Fiction */
+  ["To Kill a Mockingbird", "Harper Lee", "Fiction", "A child's view of justice and prejudice in the American South."],
+  ["1984", "George Orwell", "Fiction", "A classic dystopia about surveillance and control."],
+  ["The Great Gatsby", "F. Scott Fitzgerald", "Fiction", "A novel of wealth, love and illusion in the 1920s."],
+  ["Pride and Prejudice", "Jane Austen", "Fiction", "A witty classic about love, class and first impressions."],
+  ["The Alchemist", "Paulo Coelho", "Fiction", "A fable about following your dreams."],
+  ["The Kite Runner", "Khaled Hosseini", "Fiction", "A story of friendship, guilt and redemption in Afghanistan."],
+  ["One Hundred Years of Solitude", "Gabriel García Márquez", "Fiction", "A multi-generation saga of the Buendía family."],
+  ["Harry Potter and the Philosopher's Stone", "J. K. Rowling", "Fiction", "The first book about a boy who discovers he is a wizard."],
+  ["The God of Small Things", "Arundhati Roy", "Fiction", "A family story set in Kerala."],
+  ["Midnight's Children", "Salman Rushdie", "Fiction", "A novel that links one life to India's independence."],
+  ["The Guide", "R. K. Narayan", "Fiction", "A classic Indian novel about an unlikely spiritual guide."],
+  ["Godan", "Munshi Premchand", "Fiction", "A Hindi classic about a farmer's struggle."],
+  ["Train to Pakistan", "Khushwant Singh", "Fiction", "A novel about a village during Partition."],
+  ["The White Tiger", "Aravind Adiga", "Fiction", "A darkly comic story about class in modern India."],
+  /* Science and ideas */
+  ["A Brief History of Time", "Stephen Hawking", "Science and ideas", "An introduction to the universe, from black holes to the Big Bang."],
+  ["The Selfish Gene", "Richard Dawkins", "Science and ideas", "Evolution seen from the gene's point of view."],
+  ["Meditations", "Marcus Aurelius", "Science and ideas", "The private notes of a Roman emperor on Stoic living."],
+  ["The Art of War", "Sun Tzu", "Science and ideas", "An ancient Chinese text on strategy."],
+  ["The Prince", "Niccolò Machiavelli", "Science and ideas", "A Renaissance treatise on political power."],
+  ["Letters from a Stoic", "Seneca", "Science and ideas", "Practical advice on living wisely and calmly."],
+  ["The Obstacle Is the Way", "Ryan Holiday", "Science and ideas", "Stoic ideas for turning problems into progress."],
+  ["Antifragile", "Nassim Nicholas Taleb", "Science and ideas", "Why some things grow stronger from stress."],
+  ["Surely You're Joking, Mr. Feynman!", "Richard P. Feynman", "Science and ideas", "Stories from a Nobel-winning physicist's curious life."]
+];
+
+/* ---------- Code below needs no editing. ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = n => { try { return new Intl.NumberFormat(STORE.locale, { style: "currency", currency: STORE.currency, maximumFractionDigits: 0 }).format(n); } catch (e) { return "₹" + n; } };
+
+function pattern(t, hi) {
+  let s = "";
+  if (t === "circles") {
+    for (let r = 50; r <= 250; r += 50) s += `<circle cx="300" cy="400" r="${r}"/>`;
+    s = `<g fill="none" stroke="${hi}" stroke-width="2.5" opacity=".7">${s}</g>`;
+  } else if (t === "stripes") {
+    for (let i = -4; i < 12; i++) s += `<line x1="${i * 40}" y1="400" x2="${i * 40 + 220}" y2="180"/>`;
+    s = `<g stroke="${hi}" stroke-width="3" opacity=".55">${s}</g>`;
+  } else if (t === "dots") {
+    for (let y = 236; y < 400; y += 26) for (let x = 44; x < 300; x += 26) s += `<circle cx="${x}" cy="${y}" r="3.2"/>`;
+    s = `<g fill="${hi}" opacity=".75">${s}</g>`;
+  } else if (t === "blocks") {
+    [240, 190, 140, 90, 50].forEach((w, i) => { s += `<rect x="${300 - w}" y="${268 + i * 26}" width="${w}" height="18"/>`; });
+    s = `<g fill="${hi}" opacity=".8">${s}</g>`;
+  } else {
+    s = `<circle cx="210" cy="290" r="72" fill="${hi}" opacity=".9"/><rect x="0" y="330" width="300" height="3" fill="${hi}" opacity=".8"/>`;
+  }
+  return `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${s}</svg>`;
+}
+
+function cover(p, extra) {
+  const c = COVERS[p.cv % COVERS.length];
+  return `<span class="cover ${extra || ""}" style="--cv-bg:${c.bg};--cv-fg:${c.fg}">${pattern(p.pat, c.hi)}<span class="cv-txt"><span class="cv-cat">${esc(p.cat)}</span><span class="cv-title">${esc(p.title)}</span><span class="cv-brand"><span>${esc(STORE.name)}</span><span>${esc(p.id)}</span></span></span></span>`;
+}
+
+const separateTotal = () => PRODUCTS.filter(x => !x.bundle).reduce((a, x) => a + x.price, 0);
+const cats = ["All", ...new Set(PRODUCTS.map(p => p.cat))];
+let cat = "All";
+
+function buildChips() {
+  $("#chips").innerHTML = cats.map((c, i) =>
+    `<input class="chip-in" type="radio" name="cat" id="cat-${i}" value="${esc(c)}"${i === 0 ? " checked" : ""}><label class="chip" for="cat-${i}">${esc(c)}</label>`
+  ).join("");
+}
+
+function list() {
+  const q = $("#q").value.trim().toLowerCase();
+  let l = PRODUCTS.filter(p => (cat === "All" || p.cat === cat) && (!q || (p.title + " " + p.tag + " " + p.cat + " " + p.desc).toLowerCase().includes(q)));
+  const s = $("#sort").value;
+  if (s === "low") l = [...l].sort((a, b) => a.price - b.price);
+  if (s === "high") l = [...l].sort((a, b) => b.price - a.price);
+  return l;
+}
+
+function render() {
+  const l = list();
+  const total = separateTotal();
+  $("#count").textContent = l.length + (l.length === 1 ? " product" : " products");
+  if (!l.length) {
+    $("#grid").innerHTML = `<div class="empty" style="grid-column:1/-1">Nothing matches your search. Try another word or show everything.<br><button type="button" class="btn ghost" id="reset">Show all products</button></div>`;
+    $("#reset").addEventListener("click", () => { $("#q").value = ""; $("#sort").value = "featured"; cat = "All"; $("#cat-0").checked = true; render(); });
+    return;
+  }
+  $("#grid").innerHTML = l.map(p => `
+    <button type="button" class="card" data-id="${esc(p.id)}" aria-label="${esc(p.title)}, ${esc(money(p.price))}. View details">
+      ${cover(p)}
+      <span class="no">${esc(p.id)}</span>
+      <span class="name">${esc(p.title)}</span>
+      <span class="tag">${esc(p.tag)}</span>
+      <span class="foot"><span class="p">${esc(money(p.price))}</span>${p.bundle ? `<span class="s">Save ${esc(money(total - p.price))}</span>` : ""}</span>
+    </button>`).join("");
+}
+
+const upiLink = p => `upi://pay?pa=${STORE.upiId}&pn=${encodeURIComponent(STORE.payee)}&am=${p.price.toFixed(2)}&cu=INR&tn=${encodeURIComponent(STORE.name + " " + p.id)}`;
+
+function qrSvg(text) {
+  if (typeof qrcode !== "function") return "";
+  try {
+    const q = qrcode(0, "M");
+    q.addData(text);
+    q.make();
+    const n = q.getModuleCount(), m = 4;
+    let d = "";
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c + m} ${r + m}h1v1h-1z`;
+    return `<svg viewBox="0 0 ${n + 2 * m} ${n + 2 * m}" role="img" aria-label="UPI payment QR code" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+  } catch (e) { return ""; }
+}
+
+function payPanel(p) {
+  const link = upiLink(p);
+  const svg = qrSvg(link);
+  return `
+    <h3>Pay ${esc(money(p.price))} with UPI</h3>
+    <div class="pay-grid">
+      <div class="qr" id="qr">${svg || `<p class="note" style="margin:0">The QR code could not load. Use the UPI ID below or the Pay in UPI app button.</p>`}</div>
+      <ol class="pay-steps">
+        <li>Scan the QR with any UPI app. The amount is filled in. On a phone, tap Pay in UPI app instead.</li>
+        <li>Take a screenshot of the payment success screen.</li>
+        <li>Email the screenshot and the product ID <strong>${esc(p.id)}</strong> to ${esc(STORE.email)}. Your files arrive by email once the payment is confirmed.</li>
+      </ol>
+    </div>
+    <div class="pay-actions">
+      <a class="btn primary" href="${esc(link)}">Pay in UPI app</a>
+      <button type="button" class="btn ghost" data-copy="${esc(STORE.upiId)}">Copy UPI ID</button>
+      <button type="button" class="btn ghost" data-copy="${esc(STORE.email)}">Copy email</button>
+    </div>
+    <dl class="specs">
+      <div><dt>UPI ID</dt><dd>${esc(STORE.upiId)}</dd></div>
+      <div><dt>Amount</dt><dd>${esc(money(p.price))}</dd></div>
+      <div><dt>Product ID</dt><dd>${esc(p.id)}</dd></div>
+    </dl>`;
+}
+
+async function copyText(text, btn) {
+  const old = btn.textContent;
+  try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; }
+  catch (e) { btn.textContent = "Select and copy"; }
+  setTimeout(() => { btn.textContent = old; }, 1800);
+}
+
+function openProduct(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  const total = separateTotal();
+  const save = p.bundle ? total - p.price : 0;
+  const buy = p.buyUrl
+    ? `<a class="btn primary buy" href="${esc(p.buyUrl)}" target="_blank" rel="noopener">Buy now</a>`
+    : `<button type="button" class="btn primary buy" id="buyBtn" aria-controls="pay">Buy now</button>`;
+  $("#pdBody").innerHTML = `
+    <div class="pd-cover">${cover(p)}</div>
+    <div>
+      <p class="pd-no">${esc(p.id)} · ${esc(p.cat)}</p>
+      <h2 id="pdTitle">${esc(p.title)}</h2>
+      <p class="pd-tag">${esc(p.tag)}</p>
+      <p class="desc">${esc(p.desc)}</p>
+      <h3>What is inside</h3>
+      <ul class="inside">${p.inside.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+      <h3>Details</h3>
+      <dl class="specs">
+        <div><dt>Format</dt><dd>${esc(p.format)}</dd></div>
+        <div><dt>Length</dt><dd>${esc(p.length)}</dd></div>
+        <div><dt>Size</dt><dd>${esc(p.size)}</dd></div>
+      </dl>
+      <div class="buyrow">
+        <div class="price"><strong>${esc(money(p.price))}</strong>${save ? `<span class="was">${esc(money(total))}</span><span class="save">Save ${esc(money(save))}</span>` : ""}</div>
+        ${buy}
+      </div>
+      <div class="pay" id="pay" hidden>${STORE.upiId ? payPanel(p) : ""}</div>
+      <p class="note" id="payNote" role="status" hidden>Checkout is not set up yet. Store owner: add your UPI ID to STORE.upiId in the page source.</p>
+    </div>`;
+  const b = $("#buyBtn");
+  if (b) b.addEventListener("click", () => {
+    const panel = STORE.upiId ? $("#pay") : $("#payNote");
+    panel.hidden = false;
+    panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  const d = $("#pd");
+  try { d.showModal(); } catch (e) { d.setAttribute("open", ""); }
+  d.scrollTop = 0;
+}
+
+function init() {
+  buildChips();
+  render();
+  const byId = id => PRODUCTS.find(p => p.id === id);
+  $("#stack").innerHTML = ["EB-001", "TP-001", "AI-001"].map((id, i) => cover(byId(id), "s" + (i + 1))).join("");
+  $("#footTxt").innerHTML = "© " + new Date().getFullYear() + " " + esc(STORE.name) + ". Prices in Indian rupees." + " Support: " + esc(STORE.email) + ". Trading products are for learning only and are not financial advice.";
+
+  $("#q").addEventListener("input", render);
+  $("#sort").addEventListener("change", render);
+  $("#chips").addEventListener("change", e => { if (e.target.name === "cat") { cat = e.target.value; render(); } });
+  $("#grid").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openProduct(c.dataset.id); });
+  $("#pdX").addEventListener("click", () => $("#pd").close());
+  $("#pd").addEventListener("click", e => { if (e.target === $("#pd")) $("#pd").close(); });
+  $("#hideNote").addEventListener("click", () => { $("#ownerNote").hidden = true; });
+  document.addEventListener("click", e => { const b = e.target.closest("[data-copy]"); if (b) copyText(b.dataset.copy, b); });
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+    const t = document.getElementById(a.getAttribute("href").slice(1));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  }));
+}
+/* ---------- Recommended reading ---------- */
+let rcat = "All", rshown = 12;
+const bookCats = ["All", ...new Set(BOOKS.map(b => b[2]))];
+const bookUrl = b => "https://www.amazon.in/s?k=" + encodeURIComponent(b[0] + " " + b[1]) + (STORE.amazonTag ? "&tag=" + encodeURIComponent(STORE.amazonTag) : "");
+
+function bookList() {
+  const q = $("#rq").value.trim().toLowerCase();
+  return BOOKS.map((b, i) => ({ b, i })).filter(({ b }) => (rcat === "All" || b[2] === rcat) && (!q || (b[0] + " " + b[1] + " " + b[2] + " " + b[3]).toLowerCase().includes(q)));
+}
+
+function renderBooks() {
+  const l = bookList();
+  const part = l.slice(0, rshown);
+  $("#rcount").textContent = l.length + (l.length === 1 ? " book" : " books");
+  $("#bkGrid").innerHTML = part.length ? part.map(({ b, i }) => `
+    <article class="bk">
+      <span class="n">${String(i + 1).padStart(2, "0")}</span>
+      <h3>${esc(b[0])}</h3>
+      <span class="au">${esc(b[1])}</span>
+      <span class="nt">${esc(b[3])}</span>
+      <a href="${esc(bookUrl(b))}" target="_blank" rel="noopener${STORE.amazonTag ? " sponsored" : ""}" aria-label="Find ${esc(b[0])} on Amazon.in">Find on Amazon.in</a>
+    </article>`).join("") : `<div class="empty" style="grid-column:1/-1">No books match your search. Try another word or category.</div>`;
+  $("#bkMore").hidden = l.length <= rshown;
+}
+
+function initReading() {
+  $("#rchips").innerHTML = bookCats.map((c, i) =>
+    `<input class="chip-in" type="radio" name="rcat" id="rcat-${i}" value="${esc(c)}"${i === 0 ? " checked" : ""}><label class="chip" for="rcat-${i}">${esc(c)}</label>`
+  ).join("");
+  if (STORE.amazonTag) $("#affNote").hidden = false;
+  renderBooks();
+  $("#rq").addEventListener("input", () => { rshown = 12; renderBooks(); });
+  $("#rchips").addEventListener("change", e => { if (e.target.name === "rcat") { rcat = e.target.value; rshown = 12; renderBooks(); } });
+  $("#bkMore").addEventListener("click", () => { rshown += 12; renderBooks(); });
+}
+
+init();
+initReading();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
