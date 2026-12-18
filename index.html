@@ -23,7 +23,6 @@ h1,h2,h3{text-wrap:balance;margin:0}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-  <meta name="google-site-verification" content="XpUtiR2lp2W44dT4SLQxxlXEp1Zn5mQO8ygx0DCExdY" />
 </head>
 <body>
 
@@ -97,6 +96,21 @@ h1 mark{background:linear-gradient(transparent 58%,var(--mark) 58% 92%,transpare
       </ul>
     </div>
     <div class="stack" id="stack" aria-hidden="true"></div>
+  </div>
+</section>
+
+<style>
+.ebook-promo{padding:8px 0 18px}
+.ebook-promo img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 14px 34px -20px rgba(8,14,26,.45)}
+.ebook-promo a{display:block}
+.ebook-promo .promo-caption{margin:10px 2px 0;color:var(--muted);font-size:.88rem}
+</style>
+<section class="ebook-promo" aria-label="Kitaably ten new ebooks">
+  <div class="wrap">
+    <a href="#shop" aria-label="Browse all ten new ebooks">
+      <img src="kitaably-10-books-banner.png" alt="Kitaably: ten amazing ebooks for a better you, only 200 rupees each. Includes Master Your Money, The Power of AI, Smart Study Secrets, 365 Days of Success, The Young Entrepreneur, Amazing Science Facts, The World of Space, Mindset Matters, Digital Skills Mastery and Stories That Inspire." loading="lazy">
+    </a>
+    <p class="promo-caption">Explore all 10 new ebooks below. Each ebook is a 23-page PDF priced at ₹200.</p>
   </div>
 </section>
 
@@ -382,6 +396,47 @@ const PRODUCTS = [
     desc: "All ebooks, templates, planners, prompt packs, trading tools and the course together, for less than buying them one by one.",
     inside: ["All 3 ebooks", "All 3 templates", "Both planners", "Both prompt packs", "All 3 trading tools", "Excel in 7 Days course"],
     format: "Mixed formats", length: "14 products", size: "Download links", price: 1999, bundle: true, buyUrl: "", cv: 2, pat: "circles" }
+  ,
+  { id: "BK-001", cat: "E-books", title: "Master Your Money", tag: "Learn the basics of saving and managing money.",
+    desc: "A beginner-friendly guide to budgeting, saving and building healthy money habits.",
+    inside: ["Budgeting basics", "Saving strategies", "Money habits", "Practical exercises"],
+    format: "PDF", length: "23 pages", size: "PDF", price: 200, buyUrl: "", cv: 0, pat: "circles" },
+  { id: "BK-002", cat: "E-books", title: "The Power of AI", tag: "Discover how artificial intelligence works.",
+    desc: "An introduction to AI, useful tools and responsible ways to use artificial intelligence.",
+    inside: ["AI fundamentals", "Everyday AI tools", "Prompt basics", "Responsible AI use"],
+    format: "PDF", length: "23 pages", size: "PDF", price: 200, buyUrl: "", cv: 1, pat: "dots" },
+  { id: "BK-003", cat: "E-books", title: "Smart Study Secrets", tag: "Study smarter and improve your learning.",
+    desc: "Practical study methods, revision techniques and time-management strategies.",
+    inside: ["Study planning", "Active recall", "Revision methods", "Exam preparation"],
+    format: "PDF", length: "23 pages", size: "PDF", price: 200, buyUrl: "", cv: 2, pat: "stripes" },
+  { id: "BK-004", cat: "E-books", title: "365 Days of Success", tag: "Build positive habits every day.",
+    desc: "A collection of daily ideas and practical actions for personal growth.",
+    inside: ["Daily inspiration", "Goal setting", "Habit building", "Progress tracking"],
+    format: "PDF", length: "23 pages", size: "PDF", price: 200, buyUrl: "", cv: 3, pat: "sun" },
+  { id: "BK-005", cat: "E-books", title: "The Young Entrepreneur", tag: "Explore business ideas and entrepreneurship.",
+    desc: "An introductory guide to business ideas, customers and planning.",
+    inside: ["Finding ideas", "Understanding customers", "Business planning", "Marketing basics"],
+    format: "PDF", length: "23 pages", size: "PDF", price: 200, buyUrl: "", cv: 4, pat: "blocks" },
+  { id: "BK-006", cat: "E-books", title: "Amazing Science Facts", tag: "Explore fascinating ideas in science.",
+    desc: "Discover interesting concepts from physics, biology, chemistry and Earth science.",
+    inside: ["Physics facts", "Human body", "Chemistry", "Earth and nature"],
+    format: "PDF", length: "23 pages", size: "PDF", price: 200, buyUrl: "", cv: 5, pat: "circles" },
+  { id: "BK-007", cat: "E-books", title: "The World of Space", tag: "Discover planets, stars and galaxies.",
+    desc: "An introductory journey through our solar system and the wider universe.",
+    inside: ["Solar system", "Stars and galaxies", "Black holes", "Space exploration"],
+    format: "PDF", length: "23 pages", size: "PDF", price: 200, buyUrl: "", cv: 0, pat: "dots" },
+  { id: "BK-008", cat: "E-books", title: "Mindset Matters", tag: "Develop confidence and a growth mindset.",
+    desc: "Learn about positive thinking, persistence and setting meaningful goals.",
+    inside: ["Growth mindset", "Confidence", "Handling setbacks", "Goal setting"],
+    format: "PDF", length: "23 pages", size: "PDF", price: 200, buyUrl: "", cv: 1, pat: "sun" },
+  { id: "BK-009", cat: "E-books", title: "Digital Skills Mastery", tag: "Build useful digital skills for the future.",
+    desc: "An introduction to online research, digital communication and productivity tools.",
+    inside: ["Digital literacy", "Online research", "Productivity tools", "Internet safety"],
+    format: "PDF", length: "23 pages", size: "PDF", price: 200, buyUrl: "", cv: 2, pat: "blocks" },
+  { id: "BK-010", cat: "E-books", title: "Stories That Inspire", tag: "Read stories about courage and determination.",
+    desc: "An inspirational collection about learning, kindness and perseverance.",
+    inside: ["Inspirational stories", "Life lessons", "Courage", "Reflection questions"],
+    format: "PDF", length: "23 pages", size: "PDF", price: 200, buyUrl: "", cv: 3, pat: "stripes" }
 ];
 
 /* ---------- Recommended reading: not sold here ---------- */
